@@ -11,15 +11,18 @@ from PySide6.QtWidgets import (
     QGridLayout,
 )
 
+from GraphWindow import GraphWindow
+from AboutWindow import AboutWindow
 
 class HeatTransfer(QWidget):
     def __init__(self):
         super().__init__()
+        self.graph_window = None
+        self.about_window = None
         self.setupUI()
 
     def setupUI(self):
         self.setWindowTitle("Heat Transfer")
-
         top_layout = QHBoxLayout()
 
         self.left_slider = QSlider(Qt.Vertical)
@@ -140,7 +143,18 @@ class HeatTransfer(QWidget):
         main_layout.addLayout(top_layout)
         main_layout.addLayout(bottom_layout)
         self.setLayout(main_layout)
+        self.graphs_button.clicked.connect(self.open_graph_window)
+        self.about_button.clicked.connect(self.open_about_window)
 
+    def open_graph_window(self):
+        if self.graph_window is None:
+            self.graph_window = GraphWindow(self)
+        self.graph_window.show()
+
+    def open_about_window(self):
+        if self.about_window is None:
+            self.about_window = AboutWindow()
+        self.about_window.show()
 
 if __name__ == "__main__":
     app = QApplication([])
