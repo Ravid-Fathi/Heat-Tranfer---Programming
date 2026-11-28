@@ -11,8 +11,11 @@ from PySide6.QtWidgets import (
     QGridLayout,
 )
 
+
 from GraphWindow import GraphWindow
 from AboutWindow import AboutWindow
+from PySide6.QtCore import Qt, QTimer
+from Body import Body
 
 class HeatTransfer(QWidget):
     def __init__(self):
@@ -20,6 +23,17 @@ class HeatTransfer(QWidget):
         self.graph_window = None
         self.about_window = None
         self.setupUI()
+
+        self.body1 = None
+        self.body2 = None
+        self.dt = 0.1
+        self.current_time = 0.0
+        self.time_history = []
+        self.body1_temp_history = []
+        self.body2_temp_history = []
+
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.timer_method)
 
     def setupUI(self):
         self.setWindowTitle("Heat Transfer")
@@ -148,6 +162,7 @@ class HeatTransfer(QWidget):
 
         self.left_slider.valueChanged.connect(self.left_temperature_changed)
         self.right_slider.valueChanged.connect(self.right_temperature_changed)
+        self.start_button.toggled.connect(self.start_stop_button_method)
 
     def open_graph_window(self):
         if self.graph_window is None:
@@ -170,6 +185,77 @@ class HeatTransfer(QWidget):
         self.right_temp_box.setValue(temp)
         red = int((temp / 200) * 255)
         self.right_body_box.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
+
+    def start_stop_button_method(self, checked):
+        if checked:
+            self.start_button.setText("Stop")
+            self.start_button.setStyleSheet("color: red;")
+
+            mass1 = self.left_mass_box.value()
+            heat_cap1 = self.left_heat_cap_box.value()
+            temp1 = self.left_temp_box.value()
+            self.body1 = Body(mass1, heat_cap1, temp1)
+
+            mass2 = self.right_mass_box.value()
+            heat_cap2 = self.right_heat_cap_box.value()
+            temp2 = self.right_temp_box.value()
+            self.body2 = Body(mass2, heat_cap2, temp2)
+
+            self.current_time = 0.0
+            self.time_history = [0.0]
+            self.body1_temp_history = [temp1]
+            self.body2_temp_history = [temp2]
+
+            self.left_slider.setEnabled(False)
+            self.right_slider.setEnabled(False)
+            self.left_mass_box.setEnabled(False)
+            self.right_mass_box.setEnabled(False)
+            self.left_heat_cap_box.setEnabled(False)
+            self.right_heat_cap_box.setEnabled(False)
+            self.conductivity_box.setEnabled(False)
+
+            self.timer.start(100)
+        else:
+            self.timer.stop()
+            self.start_button.setText("Start")
+            self.start_button.setStyleSheet("color: green;")
+
+            self.left_slider.setEnabled(True)
+            self.right_slider.setEnabled(True)
+            self.left_mass_box.setEnabled(True)
+            self.right_mass_box.setEnabled(True)
+            self.left_heat_cap_box.setEnabled(True)
+            self.right_heat_cap_box.setEnabled(True)
+            self.conductivity_box.setEnabled(True)
+
+    def timer_method(self):
+        sigma = self.conductivity_box.value()
+        t1 = self.body1.temperature
+        t2 = self.body2.temperature
+
+        rate1 = sigma * (t2 - t1)
+        rate2 = sigma * (t1 - t2)
+
+        dq1 = rate1 * self.dt
+        dq2 = rate2 * self.dt
+
+        new_t1 = self.body1.add_heat(dq1)
+        new_t2 = self.body2.add_heat(dq2)
+
+        self.current_time = self.current_time + self.dt
+        self.time_history.append(self.current_time)
+        self.body1_temp_history.append(new_t1)
+        self.body2_temp_history.append(new_t2)
+
+        self.left_slider.setValue(int(round(new_t1)))
+        self.left_temp_box.setValue(new_t1)
+        red1 = int((new_t1 / 200) * 255)
+        self.left_body_box.setStyleSheet(f"background-color: rgb({red1}, 0, 0);")
+
+        self.right_slider.setValue(int(round(new_t2)))
+        self.right_temp_box.setValue(new_t2)
+        red2 = int((new_t2 / 200) * 255)
+        self.right_body_box.setStyleSheet(f"background-color: rgb({red2}, 0, 0);")
 
 if __name__ == "__main__":
     app = QApplication([])
