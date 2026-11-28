@@ -88,9 +88,8 @@ class HeatTransfer(QWidget):
         self.left_temp_box.setValue(200.0)
         self.left_temp_box.setDecimals(1)
         self.left_temp_box.setSuffix(" °C")
-        self.left_temp_box.setReadOnly(True)
-        self.left_temp_box.setButtonSymbols(QDoubleSpinBox.NoButtons)
-
+        self.left_temp_box.setSingleStep(0.1)
+        
         left_mass_label = QLabel("Mass")
         self.left_mass_box = QDoubleSpinBox()
         self.left_mass_box.setRange(0.01, 1000.0)
@@ -129,8 +128,7 @@ class HeatTransfer(QWidget):
         self.right_temp_box.setValue(0.0)
         self.right_temp_box.setDecimals(1)
         self.right_temp_box.setSuffix(" °C")
-        self.right_temp_box.setReadOnly(True)
-        self.right_temp_box.setButtonSymbols(QDoubleSpinBox.NoButtons)
+        self.right_temp_box.setSingleStep(0.1)
 
         right_mass_label = QLabel("Mass")
         self.right_mass_box = QDoubleSpinBox()
@@ -163,6 +161,8 @@ class HeatTransfer(QWidget):
         self.left_slider.valueChanged.connect(self.left_temperature_changed)
         self.right_slider.valueChanged.connect(self.right_temperature_changed)
         self.start_button.toggled.connect(self.start_stop_button_method)
+        self.left_temp_box.valueChanged.connect(self.left_temp_box_changed)
+        self.right_temp_box.valueChanged.connect(self.right_temp_box_changed)
 
     def open_graph_window(self):
         if self.graph_window is None:
@@ -208,6 +208,8 @@ class HeatTransfer(QWidget):
 
             self.left_slider.setEnabled(False)
             self.right_slider.setEnabled(False)
+            self.left_temp_box.setEnabled(False)
+            self.right_temp_box.setEnabled(False)
             self.left_mass_box.setEnabled(False)
             self.right_mass_box.setEnabled(False)
             self.left_heat_cap_box.setEnabled(False)
@@ -222,6 +224,8 @@ class HeatTransfer(QWidget):
 
             self.left_slider.setEnabled(True)
             self.right_slider.setEnabled(True)
+            self.left_temp_box.setEnabled(True)
+            self.right_temp_box.setEnabled(True)
             self.left_mass_box.setEnabled(True)
             self.right_mass_box.setEnabled(True)
             self.left_heat_cap_box.setEnabled(True)
@@ -257,6 +261,20 @@ class HeatTransfer(QWidget):
         red2 = int((new_t2 / 200) * 255)
         self.right_body_box.setStyleSheet(f"background-color: rgb({red2}, 0, 0);")
 
+    def left_temp_box_changed(self, value):
+        self.left_slider.blockSignals(True)
+        self.left_slider.setValue(int(round(value)))
+        self.left_slider.blockSignals(False)
+        red = int((value / 200) * 255)
+        self.left_body_box.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
+
+    def right_temp_box_changed(self, value):
+        self.right_slider.blockSignals(True)
+        self.right_slider.setValue(int(round(value)))
+        self.right_slider.blockSignals(False)
+        red = int((value / 200) * 255)
+        self.right_body_box.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
+    
 if __name__ == "__main__":
     app = QApplication([])
     window = HeatTransfer()
