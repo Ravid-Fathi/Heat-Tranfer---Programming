@@ -1,3 +1,5 @@
+import csv
+import os
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication,
@@ -6,6 +8,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QVBoxLayout,
     QHBoxLayout,
+    QFileDialog,
 )
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from matplotlib.figure import Figure
@@ -48,7 +51,8 @@ class GraphWindow(QWidget):
         self.setLayout(main_layout)
         self.draw_button.clicked.connect(self.draw_graph)
         self.clear_button.clicked.connect(self.clear_graph)
-        
+        self.export_button.clicked.connect(self.export_csv)
+
     def draw_graph(self):       
         if self.main_window is None:
             return
@@ -73,7 +77,23 @@ class GraphWindow(QWidget):
         self.ax.set_xlabel("Time [s]")
         self.ax.set_ylabel("Temperature [°C]")
         self.canvas.draw()
+    
+    def export_csv(self):
+        if self.main_window is None:
+            return
+        if len(self.main_window.time_history) == 0:
+            return
 
+        file_path, _ = QFileDialog.getSaveFileName(self, "Save CSV", "data.csv", "CSV Files (*.csv)")
+        if file_path:
+            with open(file_path, "w", newline="") as f:
+                writer = csv.writer(f)
+                writer.writerow(["Time [s]", "Body 1 Temp [°C]", "Body 2 Temp [°C]"])
+                for i in range(len(self.main_window.time_history)):
+                    writer.writerow([self.main_window.time_history[i], self.main_window.body1_temp_history[i], self.main_window.body2_temp_history[i]])
+            os.startfile(file_path)
+
+            
 if __name__ == "__main__":
     app = QApplication([])
     window = GraphWindow()
