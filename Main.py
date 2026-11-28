@@ -146,6 +146,9 @@ class HeatTransfer(QWidget):
         self.graphs_button.clicked.connect(self.open_graph_window)
         self.about_button.clicked.connect(self.open_about_window)
 
+        self.left_slider.valueChanged.connect(self.left_temperature_changed)
+        self.right_slider.valueChanged.connect(self.right_temperature_changed)
+
     def open_graph_window(self):
         if self.graph_window is None:
             self.graph_window = GraphWindow(self)
@@ -155,6 +158,18 @@ class HeatTransfer(QWidget):
         if self.about_window is None:
             self.about_window = AboutWindow()
         self.about_window.show()
+
+    def left_temperature_changed(self):
+        temp = self.left_slider.value()
+        self.left_temp_box.setValue(temp)
+        red = int((temp / 200) * 255)
+        self.left_body_box.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
+
+    def right_temperature_changed(self):
+        temp = self.right_slider.value()
+        self.right_temp_box.setValue(temp)
+        red = int((temp / 200) * 255)
+        self.right_body_box.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
 
 if __name__ == "__main__":
     app = QApplication([])
