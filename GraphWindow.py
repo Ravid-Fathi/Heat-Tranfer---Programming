@@ -73,6 +73,7 @@ class GraphWindow(QWidget):
         self.canvas.draw()
 
     def clear_graph(self):
+        self.drawn_bodies.clear()
         self.ax.clear()
         self.ax.set_xlabel("Time [s]")
         self.ax.set_ylabel("Temperature [°C]")
