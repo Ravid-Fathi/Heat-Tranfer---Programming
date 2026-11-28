@@ -1,0 +1,1 @@
+1. Automatic Equilibrium Stop: Added a checkbox to automatically stop the simulation once the temperatures of both bodies equalise (within 0.1 degrees Celsius).
