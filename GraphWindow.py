@@ -25,8 +25,8 @@ class GraphWindow(QWidget):
         self.figure = Figure()
         self.canvas = FigureCanvasQTAgg(self.figure)
         self.ax = self.figure.add_subplot(111)
-        self.ax.set_xlabel("Time (s)")
-        self.ax.set_ylabel("Temperature (°C)")
+        self.ax.set_xlabel("Time [s]")
+        self.ax.set_ylabel("Temperature [°C]")
         main_layout.addWidget(self.canvas)
 
         controls_layout = QVBoxLayout()
@@ -46,7 +46,9 @@ class GraphWindow(QWidget):
 
         self.setLayout(main_layout)
         self.draw_button.clicked.connect(self.draw_graph)
-    def draw_graph(self):
+        self.clear_button.clicked.connect(self.clear_graph)
+        
+    def draw_graph(self):       
         if self.main_window is None:
             return
         if len(self.main_window.time_history) == 0:
@@ -60,6 +62,12 @@ class GraphWindow(QWidget):
 
         self.ax.set_title("Temperature vs Time")
         self.ax.legend()
+        self.canvas.draw()
+
+    def clear_graph(self):
+        self.ax.clear()
+        self.ax.set_xlabel("Time [s]")
+        self.ax.set_ylabel("Temperature [°C]")
         self.canvas.draw()
 
 if __name__ == "__main__":
