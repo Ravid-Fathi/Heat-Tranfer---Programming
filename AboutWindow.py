@@ -52,7 +52,7 @@ class AboutWindow(QWidget):
         linkedin_label.setAlignment(Qt.AlignCenter)
         layout.addWidget(linkedin_label)
 
-        Git_label = QLabel('<a href="https://github.com/Ravid-Fathi/HW4" style="color: #0077b5; text-decoration: none; font-weight: bold; font-size: 15px;">View my GitHub code</a>')
+        Git_label = QLabel('<a href="https://github.com/Ravid-Fathi/Heat-Tranfer---Programming.git" style="color: #0077b5; text-decoration: none; font-weight: bold; font-size: 15px;">View my GitHub code</a>')
         Git_label.setOpenExternalLinks(True)
         Git_label.setAlignment(Qt.AlignCenter)
         layout.addWidget(Git_label)
