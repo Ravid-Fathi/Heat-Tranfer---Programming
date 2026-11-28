@@ -17,12 +17,14 @@ from GraphWindow import GraphWindow
 from AboutWindow import AboutWindow
 from PySide6.QtCore import Qt, QTimer
 from Body import Body
+from ConductorWindow import ConductorWindow
 
 class HeatTransfer(QWidget):
     def __init__(self):
         super().__init__()
         self.graph_window = None
         self.about_window = None
+        self.conductor_window = None
         self.setupUI()
 
         self.body1 = None
@@ -56,6 +58,9 @@ class HeatTransfer(QWidget):
         self.conductivity_box.setValue(1.00)
         self.conductivity_box.setDecimals(2)
         self.conductivity_box.setSuffix(" J/s°C")
+
+        self.conductor_button = QPushButton("Select Material")
+        center_layout.addWidget(self.conductor_button)
 
         bar_label = QLabel()
         bar_label.setFixedHeight(30)
@@ -167,6 +172,8 @@ class HeatTransfer(QWidget):
 
         self.auto_stop_checkbox = QCheckBox("Auto-stop at equilibrium")
         center_layout.addWidget(self.auto_stop_checkbox)
+
+        self.conductor_button.clicked.connect(self.open_conductor_window)
 
     def open_graph_window(self):
         if self.graph_window is None:
@@ -282,7 +289,12 @@ class HeatTransfer(QWidget):
         self.right_slider.blockSignals(False)
         red = int((value / 200) * 255)
         self.right_body_box.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
-    
+
+    def open_conductor_window(self):
+        if self.conductor_window is None:
+            self.conductor_window = ConductorWindow(self)
+        self.conductor_window.show()
+
 if __name__ == "__main__":
     app = QApplication([])
     window = HeatTransfer()
