@@ -14,6 +14,7 @@ from matplotlib.figure import Figure
 class GraphWindow(QWidget):
     def __init__(self, main_window=None):
         self.main_window = main_window
+        self.drawn_bodies = []
         super().__init__()
         self.setupUI()
 
@@ -55,11 +56,14 @@ class GraphWindow(QWidget):
             return
 
         selected_body = self.body_combo.currentText()
+        if selected_body in self.drawn_bodies:
+            return
         if selected_body == "Body 1":
             self.ax.plot(self.main_window.time_history, self.main_window.body1_temp_history, label="Body 1", color="red")
         else:
             self.ax.plot(self.main_window.time_history, self.main_window.body2_temp_history, label="Body 2", color="blue")
-
+        
+        self.drawn_bodies.append(selected_body)
         self.ax.set_title("Temperature vs Time")
         self.ax.legend()
         self.canvas.draw()
