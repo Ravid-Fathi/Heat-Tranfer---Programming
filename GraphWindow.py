@@ -45,7 +45,22 @@ class GraphWindow(QWidget):
         main_layout.addLayout(controls_layout)
 
         self.setLayout(main_layout)
+        self.draw_button.clicked.connect(self.draw_graph)
+    def draw_graph(self):
+        if self.main_window is None:
+            return
+        if len(self.main_window.time_history) == 0:
+            return
 
+        selected_body = self.body_combo.currentText()
+        if selected_body == "Body 1":
+            self.ax.plot(self.main_window.time_history, self.main_window.body1_temp_history, label="Body 1", color="red")
+        else:
+            self.ax.plot(self.main_window.time_history, self.main_window.body2_temp_history, label="Body 2", color="blue")
+
+        self.ax.set_title("Temperature vs Time")
+        self.ax.legend()
+        self.canvas.draw()
 
 if __name__ == "__main__":
     app = QApplication([])
