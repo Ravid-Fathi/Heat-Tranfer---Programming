@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QHBoxLayout,
     QGridLayout,
+    QCheckBox,
 )
 
 
@@ -164,6 +165,9 @@ class HeatTransfer(QWidget):
         self.left_temp_box.valueChanged.connect(self.left_temp_box_changed)
         self.right_temp_box.valueChanged.connect(self.right_temp_box_changed)
 
+        self.auto_stop_checkbox = QCheckBox("Auto-stop at equilibrium")
+        center_layout.addWidget(self.auto_stop_checkbox)
+
     def open_graph_window(self):
         if self.graph_window is None:
             self.graph_window = GraphWindow(self)
@@ -260,6 +264,10 @@ class HeatTransfer(QWidget):
         self.right_temp_box.setValue(new_t2)
         red2 = int((new_t2 / 200) * 255)
         self.right_body_box.setStyleSheet(f"background-color: rgb({red2}, 0, 0);")
+        
+        if self.auto_stop_checkbox.isChecked() and abs(t1 - t2) < 0.1:
+            self.start_button.setChecked(False)
+            self.start_stop_button_method(False)
 
     def left_temp_box_changed(self, value):
         self.left_slider.blockSignals(True)
