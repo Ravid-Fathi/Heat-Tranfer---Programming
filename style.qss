@@ -1,0 +1,110 @@
+QWidget {
+    background-color: #f3f5f8;
+    color: #1e293b;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+}
+
+QLabel {
+    background-color: transparent;
+}
+
+QLabel#bar_label {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+}
+
+QDoubleSpinBox {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 6px 10px;
+    selection-background-color: #2563eb;
+    selection-color: #ffffff;
+}
+
+QDoubleSpinBox:focus {
+    border: 1px solid #2563eb;
+}
+
+QCheckBox {
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+QPushButton {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 7px 12px;
+}
+
+QPushButton:hover {
+    background-color: #e2e8f0;
+}
+
+QPushButton:pressed {
+    background-color: #cbd5e1;
+}
+
+QSlider::groove:vertical {
+    width: 8px;
+    background-color: #dbe3ec;
+    border-radius: 4px;
+}
+
+QSlider::handle:vertical {
+    width: 18px;
+    height: 18px;
+    margin: 0 -5px;
+    background-color: #2563eb;
+    border: 2px solid #ffffff;
+    border-radius: 9px;
+}
+
+QSlider::handle:vertical:hover {
+    background-color: #1d4ed8;
+}
+
+QTableWidget {
+    background-color: #ffffff;
+    alternate-background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    gridline-color: #e2e8f0;
+    selection-background-color: #dbeafe;
+    selection-color: #1e293b;
+}
+
+QTableWidget::item {
+    padding: 6px;
+    border-radius: 4px;
+}
+
+QTableWidget::item:selected {
+    background-color: #dbeafe;
+    color: #1e293b;
+}
+
+QHeaderView::section {
+    background-color: #eaf0f6;
+    color: #1e293b;
+    padding: 7px 10px;
+    border: 0;
+    border-right: 1px solid #d5dee8;
+    border-bottom: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-weight: 600;
+}

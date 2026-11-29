@@ -18,6 +18,7 @@ from AboutWindow import AboutWindow
 from PySide6.QtCore import Qt, QTimer
 from Body import Body
 from ConductorWindow import ConductorWindow
+from pathlib import Path
 
 class HeatTransfer(QWidget):
     def __init__(self):
@@ -40,6 +41,7 @@ class HeatTransfer(QWidget):
 
     def setupUI(self):
         self.setWindowTitle("Heat Transfer")
+        self.heat_flow_phase = 0
         top_layout = QHBoxLayout()
 
         self.left_slider = QSlider(Qt.Vertical)
@@ -63,9 +65,13 @@ class HeatTransfer(QWidget):
         center_layout.addWidget(self.conductor_button)
 
         bar_label = QLabel()
+        self.bar_label = bar_label
+        bar_label.setObjectName("bar_label")
         bar_label.setFixedHeight(30)
         bar_label.setFixedWidth(180)
-        bar_label.setStyleSheet("background-color: gray;")
+        style_path = Path(__file__).with_name("style.qss")
+        with style_path.open("r", encoding="utf-8") as style_file:
+            self.setStyleSheet(style_file.read())
 
         center_layout.addWidget(conductivity_label)
         center_layout.addWidget(self.conductivity_box)
@@ -174,6 +180,23 @@ class HeatTransfer(QWidget):
         center_layout.addWidget(self.auto_stop_checkbox)
 
         self.conductor_button.clicked.connect(self.open_conductor_window)
+        self.update_bar_animation(
+            self.left_temp_box.value(), self.right_temp_box.value(), False
+        )
+
+    def update_bar_animation(self, t1, t2, is_running):
+        left = f"rgb({int((t1 / 200.0) * 255)}, 0, 0)"
+        right = f"rgb({int((t2 / 200.0) * 255)}, 0, 0)"
+        stops = [f"stop: 0 {left}"]
+        if is_running and t1 != t2:
+            phase = (self.heat_flow_phase % 100) / 100
+            position = 0.08 + 0.84 * phase if t1 > t2 else 0.92 - 0.84 * phase
+            stops.append(f"stop: {position:.3f} rgba(255, 185, 90, 150)")
+        stops.append(f"stop: 1 {right}")
+        self.bar_label.setStyleSheet(
+            "background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0, "
+            + ", ".join(stops) + ");"
+        )
 
     def open_graph_window(self):
         if self.graph_window is None:
@@ -271,6 +294,8 @@ class HeatTransfer(QWidget):
         self.right_temp_box.setValue(new_t2)
         red2 = int((new_t2 / 200) * 255)
         self.right_body_box.setStyleSheet(f"background-color: rgb({red2}, 0, 0);")
+        self.heat_flow_phase = (self.heat_flow_phase + 1) % 100
+        self.update_bar_animation(new_t1, new_t2, True)
         
         if self.auto_stop_checkbox.isChecked() and abs(t1 - t2) < 0.1:
             self.start_button.setChecked(False)
