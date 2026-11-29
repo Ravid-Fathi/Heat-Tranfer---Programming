@@ -1,2 +1,3 @@
 1. Automatic Equilibrium Stop: Added a checkbox to automatically stop the simulation once the temperatures of both bodies equalise (within 0.1 degrees Celsius).
 2. Conductor Material Selection: Added a dedicated window with a table of common materials to automatically set the thermal conductivity of the connecting rod.
+3. Custom Styling & Conductor Heat-Flow Animation: Styled the main interface using an external QSS stylesheet and added a dynamic thermal gradient with a moving heat-flow pulse along the connecting bar while the simulation runs.
